@@ -7,43 +7,56 @@ class_name FlagController extends Node
 @export var player3: FlagPlayerController
 @export var player4: FlagPlayerController
 @export var camera_anim: AnimationPlayer
-
-##Which side is currently in control
-enum ControllerState{
-	COMMANDER,
-	PLAYER
-}
+@export var sfx_whistle: GroupSfxPlayer
 
 enum DIRECTION{
 	UP,
 	DOWN,
 	LEFT,
-	RIGHT
+	RIGHT,
+	NONE
 }
 
 ##The current flag sequence
 var sequence: Array[DIRECTION]
-##The current spot in the sequence during the player state
-var player_placement: int
 ##How many flag waves should we generate
 var sequence_amt: int
 
 var rng: RandomNumberGenerator
 
+var p1Current: DIRECTION
+var p2Current: DIRECTION
+var p3Current: DIRECTION
+var p4Current: DIRECTION
+
 ##The amount of flag waves to start
 const STARTING_AMT: int = 4
 ##How many flag waves to add to a new sequence
 const SEQUENCE_ADD: int = 2
+##How many seconds can we give the players during their turn
+const SEQUENCE_WAIT: float = 2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if !NetworkManager.is_hosting_game:
+		return
+
 	rng = RandomNumberGenerator.new()
+
+	p1Current = DIRECTION.NONE
+	p2Current = DIRECTION.NONE
+	p3Current = DIRECTION.NONE
+	p4Current = DIRECTION.NONE
+
+	player1.playerState = FlagPlayerController.STATE.DEMO
+	player2.playerState = FlagPlayerController.STATE.DEMO
+	player3.playerState = FlagPlayerController.STATE.DEMO
+	player4.playerState = FlagPlayerController.STATE.DEMO
 
 	sequence_amt = STARTING_AMT
 	create_sequence(sequence_amt)
 
-	MinigameManager.instance.gameplay_started.connect(Callable(self, "play_sequence()"))
-	pass # Replace with function body.
+	MinigameManager.instance.gameplay_started.connect(Callable(self, "play_sequence"))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -65,14 +78,65 @@ func create_sequence(amt: int) -> void:
 	sequence_amt += SEQUENCE_ADD
 
 func play_sequence() -> void:
+	print("Playing Sequence")
 	camera_anim.play("ZoomIn")
-	await get_tree().create_timer(0.3).timeout
+
+	player1.playerState = FlagPlayerController.STATE.DEMO
+	player2.playerState = FlagPlayerController.STATE.DEMO
+	player3.playerState = FlagPlayerController.STATE.DEMO
+	player4.playerState = FlagPlayerController.STATE.DEMO
+
+	await get_tree().create_timer(0.5).timeout
 	
 	for i in range(0, sequence.size()):
 		play_flag_anim(sequence[i])
+		await get_tree().create_timer(1).timeout
 
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.5).timeout
 	camera_anim.play("ZoomOut")
+	await get_tree().create_timer(0.5).timeout
+	
+	set_players_to_idle()
+
+	for i in range(0, sequence.size()):
+		listen_sequence(sequence[i])
+		await get_tree().create_timer(5).timeout
+	
+	create_sequence(sequence_amt)
+	play_sequence()
+
+
+func listen_sequence(dir: DIRECTION) -> void:
+	sfx_whistle.play_in_group()
+	await get_tree().create_timer(2).timeout
+	check_player_input(dir)
+	await get_tree().create_timer(3).timeout
+
+
+func check_player_input(dir: DIRECTION):
+	if p1Current == dir:
+		print("SUCCESS")
+		player1.sequence_success()
+	else:
+		print("FAIL")
+		player1.sequence_fail()
+		
+	if p2Current == dir:
+		player2.sequence_success()
+	else:
+		player2.sequence_fail()
+	
+	if p3Current == dir:
+		player3.sequence_success()
+	else:
+		player3.sequence_fail()
+	
+	if p4Current == dir:
+		player4.sequence_success()
+	else:
+		player4.sequence_fail()
+	
+
 	
 func play_flag_anim(dir: DIRECTION) -> void:
 	match dir:
@@ -84,3 +148,43 @@ func play_flag_anim(dir: DIRECTION) -> void:
 			commander.flag_left()
 		DIRECTION.RIGHT:
 			commander.flag_right()
+
+func set_player_flag(dir: DIRECTION, player_index: int):
+	match player_index:
+		0:
+			p1Current = dir
+		1:
+			p2Current = dir
+		2:
+			p3Current = dir
+		3:
+			p4Current = dir
+
+func is_player_flag_correct(dir: DIRECTION, player_index: int) -> bool:
+	match player_index:
+		0:
+			if p1Current == dir:
+				return true
+		1:
+			if p2Current == dir:
+				return true
+		2:
+			if p3Current == dir:
+				return true
+		3:
+			if p4Current == dir:
+				return true
+	return false
+
+func set_players_to_idle():
+	if player1.playerState != FlagPlayerController.STATE.DEAD:
+		player1.playerState = FlagPlayerController.STATE.IDLE
+	
+	if player2.playerState != FlagPlayerController.STATE.DEAD:
+		player2.playerState = FlagPlayerController.STATE.IDLE
+	
+	if player3.playerState != FlagPlayerController.STATE.DEAD:
+		player3.playerState = FlagPlayerController.STATE.IDLE
+	
+	if player4.playerState != FlagPlayerController.STATE.DEAD:
+		player4.playerState = FlagPlayerController.STATE.IDLE

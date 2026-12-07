@@ -2,6 +2,9 @@
 
 [ext_resource type="Material" uid="uid://bijjvjrvvlq6i" path="res://party/scene/minigame/20 pirate flag/material/st_301_flag_Material_0000.tres" id="1_2hb2t"]
 [ext_resource type="Script" uid="uid://c5gtwxj4xlq1i" path="res://party/scene/minigame/20 pirate flag/script/player_controller.gd" id="1_xjntw"]
+[ext_resource type="FontFile" uid="uid://dqhxie6ryk82j" path="res://interface/font/otf/Greco Std DB.otf" id="3_n7u14"]
+[ext_resource type="AnimationNodeBlendSpace2D" uid="uid://dy5eetc1tqtuh" path="res://party/scene/minigame/20 pirate flag/animation/flagblend.tres" id="3_ylk7q"]
+[ext_resource type="Texture2D" uid="uid://cm4dsrfm8yxab" path="res://party/font/minigame/MinigameGradientFill.tres" id="4_ylk7q"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xjntw"]
 resource_name = "Map_st_301_flag_Mesh_0000"
@@ -88,42 +91,273 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mt3f3"]
-animation = &"MINIGAME/wait"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ylk7q"]
-animation = &"MINIGAME/up"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1cgn2"]
-animation = &"MINIGAME/left"
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_ylk7q"]
+input_0/name = "enabled"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "disabled"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_154io"]
-animation = &"MINIGAME/right"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kw4nu"]
-animation = &"MINIGAME/down"
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_o8fq2"]
+graph_offset = Vector2(-548.35034, 122.2486)
+nodes/output/position = Vector2(460, 220)
+nodes/FlagBlend/node = ExtResource("3_ylk7q")
+nodes/FlagBlend/position = Vector2(-160, 340)
+nodes/fall/node = SubResource("AnimationNodeAnimation_154io")
+nodes/fall/position = Vector2(-160, 160)
+nodes/fall-transition/node = SubResource("AnimationNodeTransition_ylk7q")
+nodes/fall-transition/position = Vector2(100, 200)
+node_connections = [&"output", 0, &"fall-transition", &"fall-transition", 0, &"fall", &"fall-transition", 1, &"FlagBlend"]
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ybtal"]
-sync_mode = 1
-blend_point_0/node = SubResource("AnimationNodeAnimation_mt3f3")
-blend_point_0/pos = Vector2(0, 0)
-blend_point_0/name = &"MINIGAME_wait"
-blend_point_1/node = SubResource("AnimationNodeAnimation_ylk7q")
-blend_point_1/pos = Vector2(0, 1)
-blend_point_1/name = &"MINIGAME_up"
-blend_point_2/node = SubResource("AnimationNodeAnimation_1cgn2")
-blend_point_2/pos = Vector2(-1, 0)
-blend_point_2/name = &"MINIGAME_left"
-blend_point_3/node = SubResource("AnimationNodeAnimation_154io")
-blend_point_3/pos = Vector2(1, 0)
-blend_point_3/name = &"MINIGAME_right"
-blend_point_4/node = SubResource("AnimationNodeAnimation_kw4nu")
-blend_point_4/pos = Vector2(0, -1)
-blend_point_4/name = &"MINIGAME_down"
+[sub_resource type="LabelSettings" id="LabelSettings_mt3f3"]
+font = ExtResource("3_n7u14")
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+stacked_outline_count = 1
+stacked_outline_0/size = -56
 
-[node name="Player" type="Node3D" unique_id=873559703 node_paths=PackedStringArray("hand_attachment", "spawn_position", "animation_tree")]
+[sub_resource type="LabelSettings" id="LabelSettings_n7u14"]
+font = ExtResource("3_n7u14")
+font_size = 50
+font_color = Color(0.8666667, 0.41568628, 0.03137255, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+stacked_outline_count = 1
+stacked_outline_0/size = -56
+
+[sub_resource type="Gradient" id="Gradient_lqasl"]
+offsets = PackedFloat32Array(0, 0.37898687, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.6099868, 0.5909168, 0.9572585, 1, 0.15796503, 0.00026299845, 0.27385592, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mt3f3"]
+gradient = SubResource("Gradient_lqasl")
+fill_from = Vector2(0, 0.7222222)
+fill_to = Vector2(0.017094018, 0.32905984)
+
+[sub_resource type="Animation" id="Animation_mt3f3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Good:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Good:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Good:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bad:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bad:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Bad:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Bad:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Bad:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_1cgn2"]
+resource_name = "fail"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bad:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bad:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Bad:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Bad:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-76.235, 77.205)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bad:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0471975511965976]
+}
+
+[sub_resource type="Animation" id="Animation_ylk7q"]
+resource_name = "success"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Good:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Good:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Good:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1cgn2"]
+_data = {
+&"RESET": SubResource("Animation_mt3f3"),
+&"fail": SubResource("Animation_1cgn2"),
+&"success": SubResource("Animation_ylk7q")
+}
+
+[node name="Player" type="Node3D" unique_id=873559703 node_paths=PackedStringArray("hand_attachment", "text_animator", "score_label", "spawn_position", "animation_tree")]
 script = ExtResource("1_xjntw")
 hand_attachment = NodePath("HandAttachment")
+text_animator = NodePath("ScoreLabels/AnimationPlayer")
+score_label = NodePath("ScoreLabels")
 spawn_position = NodePath("SpawnPos")
 animation_tree = NodePath("AnimationTree")
 
@@ -204,5 +438,82 @@ mesh = SubResource("ArrayMesh_ylk7q")
 skin = SubResource("Skin_n7u14")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=2013320539]
-tree_root = SubResource("AnimationNodeBlendSpace2D_ybtal")
-parameters/blend_position = Vector2(0, 0)
+deterministic = false
+tree_root = SubResource("AnimationNodeBlendTree_o8fq2")
+parameters/FlagBlend/blend_position = Vector2(0, 0)
+parameters/fall-transition/current_state = "disabled"
+parameters/fall-transition/transition_request = ""
+parameters/fall-transition/current_index = 1
+
+[node name="ScoreLabels" type="Control" parent="." unique_id=1887656096]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Good" type="Control" parent="ScoreLabels" unique_id=1592910357]
+visible = false
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 51.0
+pivot_offset = Vector2(75, 26)
+
+[node name="GoodLabelOutline" type="Label" parent="ScoreLabels/Good" unique_id=1082272650]
+oversampling_with_scale = 1
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 52.0
+text = "GOOD"
+label_settings = SubResource("LabelSettings_mt3f3")
+
+[node name="GoodLabel" type="Label" parent="ScoreLabels/Good" unique_id=663286927]
+clip_children = 1
+oversampling_with_scale = 1
+layout_mode = 0
+offset_right = 148.0
+offset_bottom = 50.0
+text = "GOOD"
+label_settings = SubResource("LabelSettings_n7u14")
+
+[node name="TextureRect" type="TextureRect" parent="ScoreLabels/Good/GoodLabel" unique_id=826226817]
+clip_children = 1
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 64.0
+pivot_offset = Vector2(74, 28)
+texture = ExtResource("4_ylk7q")
+
+[node name="Bad" type="Control" parent="ScoreLabels" unique_id=1943043108]
+visible = false
+anchors_preset = 0
+offset_right = 105.0
+offset_bottom = 55.0
+pivot_offset = Vector2(48, 27)
+
+[node name="BadLabelOutline" type="Label" parent="ScoreLabels/Bad" unique_id=806062540]
+oversampling_with_scale = 1
+layout_mode = 0
+offset_right = 151.0
+offset_bottom = 52.0
+text = "BAD"
+label_settings = SubResource("LabelSettings_mt3f3")
+
+[node name="BadLabel" type="Label" parent="ScoreLabels/Bad" unique_id=1612212702]
+clip_children = 1
+oversampling_with_scale = 1
+layout_mode = 0
+offset_right = 148.0
+offset_bottom = 50.0
+text = "BAD"
+label_settings = SubResource("LabelSettings_n7u14")
+
+[node name="TextureRect" type="TextureRect" parent="ScoreLabels/Bad/BadLabel" unique_id=825533786]
+clip_children = 1
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 64.0
+texture = SubResource("GradientTexture2D_mt3f3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScoreLabels" unique_id=222099704]
+deterministic = true
+libraries/ = SubResource("AnimationLibrary_1cgn2")

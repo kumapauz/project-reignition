@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://b10vgifvnr4tc" path="res://party/resource/character/scene/MajinBlue.tscn" id="1_cdtu6"]
 [ext_resource type="Material" uid="uid://bijjvjrvvlq6i" path="res://party/scene/minigame/20 pirate flag/material/st_301_flag_Material_0000.tres" id="2_yj88f"]
 [ext_resource type="AnimationLibrary" uid="uid://go8lmrebrpm3" path="res://party/scene/minigame/20 pirate flag/animation/_Library.glb" id="3_5weod"]
+[ext_resource type="AudioStream" uid="uid://dl4wr50iti24a" path="res://party/scene/minigame/20 pirate flag/sound/whistle short.wav" id="5_h0vi5"]
+[ext_resource type="Script" uid="uid://bkwc2atbp4cjd" path="res://party/scene/minigame/00 base/script/group_sfx_player.gd" id="6_v6r3w"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7khd5"]
 resource_name = "Map_st_301_flag_Mesh_0000"
@@ -110,30 +112,31 @@ blend_point_0/node = SubResource("AnimationNodeAnimation_5weod")
 blend_point_0/pos = Vector2(0, 0)
 blend_point_0/name = &"MINIGAME_wait"
 blend_point_1/node = SubResource("AnimationNodeAnimation_dmnni")
-blend_point_1/pos = Vector2(0, 1)
+blend_point_1/pos = Vector2(0, -1)
 blend_point_1/name = &"MINIGAME_up"
 blend_point_2/node = SubResource("AnimationNodeAnimation_h0vi5")
 blend_point_2/pos = Vector2(-1, 0)
 blend_point_2/name = &"MINIGAME_right"
 blend_point_3/node = SubResource("AnimationNodeAnimation_v6r3w")
-blend_point_3/pos = Vector2(0, -1)
+blend_point_3/pos = Vector2(0, 1)
 blend_point_3/name = &"MINIGAME_down"
 blend_point_4/node = SubResource("AnimationNodeAnimation_j6hfn")
 blend_point_4/pos = Vector2(1, 0)
 blend_point_4/name = &"MINIGAME_left"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ybtal"]
-graph_offset = Vector2(-1022.512, 22.101135)
+graph_offset = Vector2(-834.2918, -120.29852)
 nodes/output/position = Vector2(-120, 380)
 nodes/FlagWave/node = SubResource("AnimationNodeBlendSpace2D_f7vh1")
 nodes/FlagWave/position = Vector2(-400, 360)
 node_connections = [&"output", 0, &"FlagWave"]
 
-[node name="Commander" type="Node3D" unique_id=1813252519 node_paths=PackedStringArray("majin", "hand_attachment", "anim_tree")]
+[node name="Commander" type="Node3D" unique_id=1813252519 node_paths=PackedStringArray("majin", "hand_attachment", "anim_tree", "sfx_whistle")]
 script = ExtResource("1_7khd5")
 majin = NodePath("MajinBlue")
 hand_attachment = NodePath("HandAttachment")
 anim_tree = NodePath("AnimationTree")
+sfx_whistle = NodePath("SFX/Whistle")
 
 [node name="SpawnPos" type="Node3D" parent="." unique_id=1605559745]
 
@@ -151,7 +154,7 @@ right_hand_meshes = [NodePath("hand_curl_r"), NodePath("hand_fist_r"), NodePath(
 libraries/MINIGAME = ExtResource("3_5weod")
 
 [node name="HandAttachment" type="BoneAttachment3D" parent="." unique_id=317507624]
-transform = Transform3D(1, 9.010546e-07, -4.7369995e-06, -8.987263e-07, 1.0000008, 8.923147e-05, 4.7371464e-06, -8.920126e-05, 1, -4.875458, 6.1240406, 0.002489444)
+transform = Transform3D(-0.593689, -0.68433356, -0.42334542, 0.11852592, -0.5947234, 0.7951455, -0.7959175, 0.42189193, 0.43419182, -1.2422602, 7.660412, 3.453055)
 bone_name = "hand_fist_r_2"
 bone_idx = 49
 use_external_skeleton = true
@@ -230,7 +233,17 @@ skin = SubResource("Skin_5weod")
 root_node = NodePath("../MajinBlue/Majin")
 tree_root = SubResource("AnimationNodeBlendTree_ybtal")
 anim_player = NodePath("../MajinBlue/Majin/AnimationPlayer")
-parameters/FlagWave/blend_position = Vector2(-0.0014204383, 0.0037174225)
+parameters/FlagWave/blend_position = Vector2(0, 0.004)
+
+[node name="SFX" type="Node" parent="." unique_id=2145067862]
+
+[node name="Whistle" type="AudioStreamPlayer" parent="SFX" unique_id=1034612422]
+stream = ExtResource("5_h0vi5")
+script = ExtResource("6_v6r3w")
+group = "whistle"
+base_volume = 0.3
+max_volume = 0.3
+metadata/_custom_type_script = "uid://bkwc2atbp4cjd"
 
 [editable path="MajinBlue"]
 [editable path="MajinBlue/Majin"]

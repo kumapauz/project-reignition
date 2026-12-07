@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://buwjmjnoavv7b" path="res://party/scene/minigame/20 pirate flag/Player.tscn" id="15_s05wk"]
 [ext_resource type="PackedScene" uid="uid://bt240jwynbsuu" path="res://party/scene/minigame/20 pirate flag/Commander.tscn" id="16_730s0"]
 [ext_resource type="Script" uid="uid://3kcqhil62g7c" path="res://party/scene/minigame/20 pirate flag/script/flag_controller.gd" id="17_s8b7s"]
+[ext_resource type="AudioStream" uid="uid://dl4wr50iti24a" path="res://party/scene/minigame/20 pirate flag/sound/whistle short.wav" id="18_5ftdw"]
+[ext_resource type="Script" uid="uid://bkwc2atbp4cjd" path="res://party/scene/minigame/00 base/script/group_sfx_player.gd" id="19_1jtdb"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_krtm7"]
 resource_name = "Map_st_301_sea_Mesh_0000"
@@ -119,6 +121,7 @@ _data = {
 [sub_resource type="Animation" id="Animation_1jtdb"]
 resource_name = "intro"
 length = 5.0
+step = 0.1
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -154,14 +157,14 @@ tracks/2/path = NodePath("Player1")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(3, 4.5),
+"times": PackedFloat32Array(2.5, 4),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"flag_left"
 }, {
 "args": [],
-"method": &"flag_return"
+"method": &"sequence_success"
 }]
 }
 tracks/3/type = "method"
@@ -171,14 +174,14 @@ tracks/3/path = NodePath("Player2")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(3, 4.5),
+"times": PackedFloat32Array(2.5, 4),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"flag_left"
 }, {
 "args": [],
-"method": &"flag_return"
+"method": &"sequence_success"
 }]
 }
 tracks/4/type = "method"
@@ -188,14 +191,14 @@ tracks/4/path = NodePath("Player3")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(3, 4.5),
+"times": PackedFloat32Array(2.5, 4),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"flag_left"
 }, {
 "args": [],
-"method": &"flag_return"
+"method": &"sequence_success"
 }]
 }
 tracks/5/type = "method"
@@ -205,14 +208,28 @@ tracks/5/path = NodePath("Player4")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(3, 4.5),
+"times": PackedFloat32Array(2.5, 4),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"flag_left"
 }, {
 "args": [],
-"method": &"flag_return"
+"method": &"sequence_success"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SFX/Whistle")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.5999999),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_in_group"
 }]
 }
 
@@ -377,25 +394,33 @@ fov = 23.8
 [node name="CameraAnimator" type="AnimationPlayer" parent="CameraRoot" unique_id=1658341415]
 libraries/ = SubResource("AnimationLibrary_1jtdb")
 
-[node name="Player1" parent="." unique_id=873559703 instance=ExtResource("15_s05wk")]
+[node name="Player1" parent="." unique_id=873559703 node_paths=PackedStringArray("flag_controller", "camera") instance=ExtResource("15_s05wk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -22, 0, 6.0551205)
+flag_controller = NodePath("../FlagController")
+camera = NodePath("../CameraRoot/Camera")
 
-[node name="Player2" parent="." unique_id=755765175 instance=ExtResource("15_s05wk")]
+[node name="Player2" parent="." unique_id=755765175 node_paths=PackedStringArray("flag_controller", "camera") instance=ExtResource("15_s05wk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 0, 6.055)
+flag_controller = NodePath("../FlagController")
+camera = NodePath("../CameraRoot/Camera")
 player_index = 1
 
-[node name="Player3" parent="." unique_id=836039456 instance=ExtResource("15_s05wk")]
+[node name="Player3" parent="." unique_id=836039456 node_paths=PackedStringArray("flag_controller", "camera") instance=ExtResource("15_s05wk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 0, 6.055)
+flag_controller = NodePath("../FlagController")
+camera = NodePath("../CameraRoot/Camera")
 player_index = 2
 
-[node name="Player4" parent="." unique_id=954861128 instance=ExtResource("15_s05wk")]
+[node name="Player4" parent="." unique_id=954861128 node_paths=PackedStringArray("flag_controller", "camera") instance=ExtResource("15_s05wk")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 23, 0, 6.055)
+flag_controller = NodePath("../FlagController")
+camera = NodePath("../CameraRoot/Camera")
 player_index = 3
 
 [node name="Commander" parent="." unique_id=1813252519 instance=ExtResource("16_730s0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045841217, 10.005241, -22.156778)
 
-[node name="FlagController" type="Node" parent="." unique_id=727253279 node_paths=PackedStringArray("commander", "player1", "player2", "player3", "player4", "camera_anim")]
+[node name="FlagController" type="Node" parent="." unique_id=727253279 node_paths=PackedStringArray("commander", "player1", "player2", "player3", "player4", "camera_anim", "sfx_whistle")]
 script = ExtResource("17_s8b7s")
 commander = NodePath("../Commander")
 player1 = NodePath("../Player1")
@@ -403,9 +428,21 @@ player2 = NodePath("../Player2")
 player3 = NodePath("../Player3")
 player4 = NodePath("../Player4")
 camera_anim = NodePath("../CameraRoot/CameraAnimator")
+sfx_whistle = NodePath("../SFX/Whistle")
 
 [node name="IntroAnimator" type="AnimationPlayer" parent="." unique_id=2122579724]
 libraries/ = SubResource("AnimationLibrary_470x4")
+
+[node name="SFX" type="Node" parent="." unique_id=591027426]
+
+[node name="Whistle" type="AudioStreamPlayer" parent="SFX" unique_id=4604819]
+stream = ExtResource("18_5ftdw")
+script = ExtResource("19_1jtdb")
+group = "whistle"
+base_volume = 0.1
+max_volume = 0.1
+min_volume = 0.1
+metadata/_custom_type_script = "uid://bkwc2atbp4cjd"
 
 [editable path="Minigame"]
 [editable path="Minigame/Scores"]

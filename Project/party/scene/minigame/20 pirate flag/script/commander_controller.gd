@@ -3,11 +3,12 @@ class_name FlagCommanderController extends Node3D
 @export var majin: CharacterAnimator
 @export var hand_attachment: BoneAttachment3D
 @export var anim_tree: AnimationTree
+@export var sfx_whistle: GroupSfxPlayer
 
 var flagBlend: Vector2
 
 ##How long should it take to complete a single flag wave (Waving and returning to center)
-const FLAGWAVETIME: float = 0.5
+const FLAGWAVETIME: float = 0.25
 ##How long should it take to wait between waving and returing to the center
 const FLAGWAVEWAITTIME: float = 0.25
 
@@ -25,10 +26,9 @@ func _process(delta: float) -> void:
 func process_animation() -> void:
 	anim_tree.set("parameters/FlagWave/blend_position", flagBlend)
 
-
 func flag_left() -> void:
 	
-	#TODO: Play whistle SFX here 
+	sfx_whistle.play_in_group()
 	await get_tree().create_timer(FLAGWAVETIME).timeout
 
 	var tween = get_tree().create_tween()
@@ -37,7 +37,8 @@ func flag_left() -> void:
 	tween.tween_property(self, "flagBlend", Vector2.ZERO,FLAGWAVETIME / 2)
 
 func flag_right() -> void:
-	#TODO: Play whistle SFX here
+
+	sfx_whistle.play_in_group()
 	await get_tree().create_timer(FLAGWAVETIME).timeout
 
 	var tween = get_tree().create_tween()
@@ -46,7 +47,8 @@ func flag_right() -> void:
 	tween.tween_property(self, "flagBlend", Vector2.ZERO,FLAGWAVETIME / 2)
 
 func flag_up() -> void:
-	#TODO: Play whistle SFX here 
+
+	sfx_whistle.play_in_group() 
 	await get_tree().create_timer(FLAGWAVETIME).timeout
 
 	var tween = get_tree().create_tween()
@@ -55,7 +57,8 @@ func flag_up() -> void:
 	tween.tween_property(self, "flagBlend", Vector2.ZERO,FLAGWAVETIME / 2)
 
 func flag_down() -> void:
-	#TODO: Play whistle SFX here 
+
+	sfx_whistle.play_in_group()
 	await get_tree().create_timer(FLAGWAVETIME).timeout
 
 	var tween = get_tree().create_tween()
