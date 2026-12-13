@@ -10,6 +10,8 @@ public partial class GrindState : PlayerState
 	[Export] private PlayerState fallState;
 
 	public GrindRail ActiveGrindRail { get; set; }
+	/// <summary> Stores the previous grind rail to prevent grind step bonuses from stepping onto the same rail. </summary>
+	public GrindRail PreviousGrindRail { get; set; }
 	private bool isAttemptingGrindStep;
 
 	/// <summary> How "magnetic" the rail is. Early 3D Sonic games had a habit of putting this too low. </summary>
@@ -35,8 +37,11 @@ public partial class GrindState : PlayerState
 		CheckGrindStep();
 
 		ActiveGrindRail.Activate();
-		if (!ActiveGrindRail.IsBonusDisabled && Player.IsGrindstepping)
+		if (!ActiveGrindRail.IsStepBonusDisabled && Player.IsGrindstepping && ActiveGrindRail != PreviousGrindRail)
+		{
+			ActiveGrindRail.IsStepBonusDisabled = true;
 			BonusManager.instance.QueueBonus(new(BonusType.Grindstep));
+		}
 
 		Player.AllowLandingGrind = false;
 		Player.IsBounceJumping = false;
@@ -94,13 +99,13 @@ public partial class GrindState : PlayerState
 		Player.Skills.IsSpeedBreakEnabled = true;
 
 		if (!Player.IsGrindstepping) // Smoother transition to falling animation
+		{
 			Player.Animator.ResetState(.2f);
+			HeadsUpDisplay.Instance.HidePrompts();			
+		}
 		Player.Animator.SnapRotation(Player.MovementAngle);
 		Player.Animator.IsFallTransitionEnabled = true;
 		Player.Effect.StopGrindFX();
-
-		if (!Player.IsGrindstepping)
-			HeadsUpDisplay.Instance.HidePrompts();
 
 		ActiveGrindRail.Deactivate();
 		Player.UnregisterGrindrail(ActiveGrindRail);
@@ -406,7 +411,7 @@ public partial class GrindState : PlayerState
 		{
 			Player.Effect.PerfectGrindShuffleFX();
 
-			if (!ActiveGrindRail.IsBonusDisabled)
+			if (!ActiveGrindRail.IsShuffleBonusDisabled)
 				BonusManager.instance.QueueBonus(new(BonusType.GrindShuffle));
 		}
 	}

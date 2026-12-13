@@ -859,6 +859,7 @@ public partial class PlayerController : CharacterBody3D
 	{
 		if (grindState.ActiveGrindRail == rail)
 		{
+			grindState.PreviousGrindRail = grindState.ActiveGrindRail;
 			grindState.ActiveGrindRail = null;
 			return true;
 		}

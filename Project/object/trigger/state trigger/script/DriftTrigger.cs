@@ -114,9 +114,10 @@ public partial class DriftTrigger : Area3D
 		if (wasBonusApplied) return; // Bonus was already applied
 
 		if (isDriftSuccessful)
+		{
 			BonusManager.instance.QueueBonus(new(BonusType.Drift));
-
-		wasBonusApplied = true;
+			wasBonusApplied = true;
+		}
 	}
 
 	public void OnEntered(Area3D a)

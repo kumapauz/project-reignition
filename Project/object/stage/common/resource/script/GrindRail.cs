@@ -92,8 +92,10 @@ public partial class GrindRail : Area3D
 	public float RailLength => Rail.Curve.GetBakedLength();
 	/// <summary> Process collisions? </summary>
 	public bool IsInteractingWithPlayer { get; private set; }
-	/// <summary> Can the player obtain bonuses on this rail? </summary>
-	public bool IsBonusDisabled { get; set; }
+	/// <summary> Can the player obtain shuffle bonuses on this rail? </summary>
+	public bool IsShuffleBonusDisabled { get; set; }
+	/// <summary> Can the player obtain step bonuses on this rail? </summary>
+	public bool IsStepBonusDisabled { get; set; }
 
 	public override void _Ready()
 	{
@@ -135,7 +137,9 @@ public partial class GrindRail : Area3D
 
 	private void Respawn()
 	{
-		IsBonusDisabled = false; // Allow bonus again after respawning.
+		// Allow bonus again after respawning.
+		IsShuffleBonusDisabled = false;
+		IsStepBonusDisabled = false;
 	}
 
 	private void CheckRailActivation()
@@ -158,7 +162,7 @@ public partial class GrindRail : Area3D
 
 	public void Deactivate()
 	{
-		IsBonusDisabled = true;
+		IsShuffleBonusDisabled = true;
 		EmitSignal(SignalName.GrindCompleted);
 	}
 
