@@ -166,6 +166,7 @@ public partial class SkillSelect : Menu
 			{
 				int targetSelection = Mathf.Max(VerticalSelection - PageSize, 0);
 				ScrollSelection(targetSelection);
+				UpdateDescription();
 				return;
 			}
 
@@ -173,6 +174,7 @@ public partial class SkillSelect : Menu
 			{
 				int targetSelection = Mathf.Min(VerticalSelection + PageSize, unlockedSkillCount - 1);
 				ScrollSelection(targetSelection);
+				UpdateDescription();
 				return;
 			}
 		}
