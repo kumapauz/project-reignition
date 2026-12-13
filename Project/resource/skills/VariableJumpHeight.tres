@@ -8,5 +8,5 @@ Key = 2
 Element = 3
 Category = 7
 StageRequirement = &""
-SkillConflicts = []
+SkillConflicts = ["ChargeJump"]
 Augments = []
