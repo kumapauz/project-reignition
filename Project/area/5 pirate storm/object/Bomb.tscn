@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://ev5ys13lygcu" path="res://effect/particle/material/environment/Water Splatter Add.tres" id="8_6fpuu"]
 [ext_resource type="Material" uid="uid://ckyg4aygq0uan" path="res://effect/particle/material/environment/Water Dust.tres" id="9_6fpuu"]
 [ext_resource type="Material" uid="uid://c2lqqtvy2q1xp" path="res://effect/particle/material/environment/Common Dust.tres" id="9_di570"]
+[ext_resource type="PackedScene" uid="uid://dqkg312pipmjh" path="res://area/5 pirate storm/object/BombDecal.tscn" id="10_3ejdh"]
 [ext_resource type="AudioStream" uid="uid://bs1o7w3vv6gf8" path="res://sound/sfx/stage/pirate storm/bomb impact.wav" id="11_so543"]
 [ext_resource type="AudioStream" uid="uid://cltb14hrxss2q" path="res://sound/sfx/stage/pirate storm/bomb fire.wav" id="12_nihrx"]
 [ext_resource type="AudioStream" uid="uid://btpsmqmv2ninl" path="res://sound/sfx/stage/pirate storm/bomb travel.wav" id="13_u3ac2"]
@@ -487,6 +488,20 @@ tracks/11/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/12/type = "method"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Decals/AnimationPlayer")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"explode", -1, 1.0, false],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_a21m6"]
 resource_name = "fly"
@@ -576,6 +591,20 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/7/type = "method"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Decals/AnimationPlayer")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"windup", -1, 1.0, false],
+"method": &"play"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_wr0f1"]
@@ -720,6 +749,17 @@ ignoreSpeedbreakingCharacters = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("BoxShape3D_a21m6")
 
+[node name="Decals" parent="." unique_id=256490122 instance=ExtResource("10_3ejdh")]
+
+[node name="Center" parent="Decals" index="0" unique_id=1544008594]
+size = Vector3(0.75, 5, 0.75)
+
+[node name="Middle" parent="Decals" index="1" unique_id=255756933]
+size = Vector3(1.5, 5, 1.5)
+
+[node name="Edge" parent="Decals" index="2" unique_id=504073855]
+size = Vector3(1.5, 5, 1.5)
+
 [node name="Flames1" type="GPUParticles3D" parent="." unique_id=250207433]
 visible = false
 layers = 32
@@ -814,3 +854,4 @@ libraries/ = SubResource("AnimationLibrary_a21m6")
 [connection signal="area_exited" from="FireHitbox" to="FireHitbox" method="OnExited"]
 
 [editable path="Bomb"]
+[editable path="Decals"]
