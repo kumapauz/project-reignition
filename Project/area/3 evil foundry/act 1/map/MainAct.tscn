@@ -2452,6 +2452,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, -19)
 [node name="Event" type="Node3D" parent="MainAct/Opening/FallingScrapEvent" unique_id=1384767833 node_paths=PackedStringArray("animator")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -36)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = false
 "Trigger Settings/Is One Shot" = true
@@ -2517,6 +2518,7 @@ OneShot = true
 [node name="Event" type="Node3D" parent="MainAct/Opening/ScrapGroup1" unique_id=1422365875 node_paths=PackedStringArray("animator")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 8.6, 0, -28)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = false
 "Trigger Settings/Is One Shot" = true
@@ -2855,6 +2857,7 @@ OneShot = true
 [node name="Event" type="Node3D" parent="MainAct/Opening/ScrapGroup2" unique_id=1401516714 node_paths=PackedStringArray("animator")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.8, 0, -60)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = false
 "Trigger Settings/Is One Shot" = true
@@ -3298,6 +3301,7 @@ SwingMode = 3
 
 [node name="Event" type="Node3D" parent="MainAct/DoorHall/DoorEvent" unique_id=271688745 node_paths=PackedStringArray("animator")]
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("../AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = true
 "Trigger Settings/Is One Shot" = true
@@ -3478,6 +3482,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -119.9
 [node name="Event" type="Node3D" parent="MainAct/DoorHall/FallingScrapEvent" unique_id=754621934 node_paths=PackedStringArray("animator")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -80)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = false
 "Trigger Settings/Is One Shot" = true
@@ -3672,6 +3677,7 @@ SwingMode = 3
 
 [node name="Event" type="Node3D" parent="MainAct/DoorHall/GrindrailSection/DoorEvent" unique_id=1730695705 node_paths=PackedStringArray("animator")]
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("../AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = true
 "Trigger Settings/Is One Shot" = true
@@ -4330,6 +4336,7 @@ gasTank = NodePath("../../GasTank")
 [node name="FireSoulEvent" type="Node3D" parent="MainAct/LavaCrossway" unique_id=1411829852 node_paths=PackedStringArray("animator")]
 transform = Transform3D(1, -8.27185e-25, 0, -2.22044e-16, 1, 0, 0, 0, 1, 2.13, 3.8147e-06, -88.564)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = true
 "Trigger Settings/Is One Shot" = true
@@ -4463,6 +4470,7 @@ SwingMode = 1
 [node name="Event" type="Node3D" parent="MainAct/PitHall/DoorEvent" unique_id=187291295 node_paths=PackedStringArray("animator")]
 transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.42109e-14, 0, 1, 0, 0, 0)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("../AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = true
 "Trigger Settings/Is One Shot" = true
@@ -4998,6 +5006,7 @@ transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 
 [node name="Event" type="Node3D" parent="MainAct/PitHall/FallingScrapEvent" unique_id=837949778 node_paths=PackedStringArray("animator")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = false
 "Trigger Settings/Is One Shot" = true
@@ -5919,6 +5928,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
 [node name="ElevatorGroup" type="Node3D" parent="MainAct/Elevator/ElevatorStuff" unique_id=525637391 node_paths=PackedStringArray("animator")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = true
 "Trigger Settings/Is One Shot" = false
@@ -5950,6 +5960,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11)
 
 [node name="Event" type="Node3D" parent="MainAct/Elevator/ElevatorStuff/ElevatorMovementTrigger" unique_id=30610614 node_paths=PackedStringArray("animator")]
 script = ExtResource("7_pb234")
+skipDisabledAnimationTracks = Array[float]([])
 animator = NodePath("../AnimationPlayer")
 "Trigger Settings/Automatically Respawn" = false
 "Trigger Settings/Is One Shot" = false
@@ -6098,7 +6109,7 @@ closedTime = 1.5
 [node name="GasTank" parent="MainAct/Elevator" unique_id=1594105244 instance=ExtResource("15_pjnrf")]
 transform = Transform3D(-4.37113e-08, -0.999998, -4.37114e-08, 0, -4.37113e-08, 1, -0.999998, 4.37113e-08, 1.91069e-15, 152.232, 100.597, -14.7148)
 height = 3.0
-endPosition = Vector3(18, 0, 1)
+endPosition = Vector3(15, 0, 1)
 
 [node name="GasTank2" parent="MainAct/Elevator" unique_id=197022538 instance=ExtResource("15_pjnrf")]
 transform = Transform3D(-0.999998, 0, -8.74227e-08, 0, 0.999999, 0, 8.74226e-08, 0, -0.999999, 152.913, 101.016, -35)
@@ -6106,8 +6117,8 @@ height = 3.0
 endPosition = Vector3(13, 2, 7)
 
 [node name="RedMajin1" parent="MainAct/Elevator" unique_id=1162917707 instance=ExtResource("14_42pc4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.221, 100.48, -30.178)
-"Spawn Settings/Spawn Travel Time" = 1.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.221, 100.48, -27.177994)
+"Spawn Settings/Spawn Travel Time" = 1.0
 "Spawn Settings/Spawn Delay" = 0.0
 "Spawn Settings/Spawn Offset" = Vector3(0, 5, 40)
 "Spawn Settings/Spawn In Offset" = Vector3(0, 0, -20)
@@ -6118,8 +6129,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151.221, 100.48, -30.178)
 rangeOverride = 30
 
 [node name="RedMajin2" parent="MainAct/Elevator" unique_id=1532738316 instance=ExtResource("14_42pc4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.36, 100.48, -30.1783)
-"Spawn Settings/Spawn Travel Time" = 1.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 153.36, 100.48, -27.178299)
+"Spawn Settings/Spawn Travel Time" = 1.0
 "Spawn Settings/Spawn Delay" = 0.0
 "Spawn Settings/Spawn Offset" = Vector3(0, 10, 50)
 "Spawn Settings/Spawn In Offset" = Vector3(-5, 0, -25)
@@ -6217,7 +6228,7 @@ transform = Transform3D(-4.37114e-08, 9.09499e-12, 1, 1.05812e-11, 1, -9.09499e-
 shape = SubResource("BoxShape3D_1ntpd")
 
 [node name="Crusher4" parent="MainAct/LavaFlowHall" unique_id=334459178 instance=ExtResource("45_ko5px")]
-transform = Transform3D(-4.37117e-08, 9.09499e-12, 1.00001, 1.05813e-11, 1, -9.09506e-12, -1.00001, 1.05812e-11, -4.37117e-08, 87.217, -11.5, 0)
+transform = Transform3D(-4.37117e-08, 9.09499e-12, 1.00001, 1.05813e-11, 1, -9.09506e-12, -1.00001, 1.05812e-11, -4.37117e-08, 87.217, -12, 0)
 height = 2
 
 [node name="Crusher5" parent="MainAct/LavaFlowHall" unique_id=633487020 instance=ExtResource("45_ko5px")]
