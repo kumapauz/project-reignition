@@ -668,7 +668,6 @@ public partial class StageSettings : Node3D
 
 	public void StartRespawn()
 	{
-		SoundManager.instance.CancelDialog(); // Cancel any active dialog
 		GetTree().CreateTimer(PhysicsManager.physicsDelta, false, true).Timeout += RespawnEnemies;
 	}
 
