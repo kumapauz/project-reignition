@@ -61,6 +61,7 @@
 [ext_resource type="PackedScene" uid="uid://0gcen5dmjd" path="res://area/3 evil foundry/object/platform/Crusher.tscn" id="45_ko5px"]
 [ext_resource type="PackedScene" uid="uid://cc64d8h51jyx2" path="res://object/stage/common/ItemBoxFlying.tscn" id="46_urgd3"]
 [ext_resource type="PackedScene" uid="uid://chy7mei3ri2oc" path="res://area/3 evil foundry/object/platform/Stopper.tscn" id="47_8ckq7"]
+[ext_resource type="PackedScene" uid="uid://v2hbw6y70jr3" path="res://object/stage/pickups/RichPearl.tscn" id="47_y80kv"]
 [ext_resource type="Resource" uid="uid://deb2j8xspvlfq" path="res://area/3 evil foundry/act 1/camera/NarrowHallCam.tres" id="48_835qk"]
 [ext_resource type="PackedScene" uid="uid://b5dibkkf5v0en" path="res://area/3 evil foundry/object/scrap/HangingScrap.tscn" id="51_wa5gi"]
 [ext_resource type="PackedScene" uid="uid://153wwjnd7nv6" path="res://object/stage/common/FlyingPot.tscn" id="52_y2u4x"]
@@ -2233,6 +2234,20 @@ randomizedDialogTriggers = Array[float]([])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0337181, 10, 3.3537)
 shape = SubResource("BoxShape3D_jbfdv")
 
+[node name="TimebreakTrigger" parent="MainAct/DialogTriggers" unique_id=1029606726 instance=ExtResource("7_d57bs")]
+transform = Transform3D(0.999949, 0, -0.010052769, 0, 1, 0, 0.010052769, 0, 0.999949, -622.564, -60.032402, -85.4703)
+OneShot = true
+"Respawn Mode" = 0
+
+[node name="Dialog" type="Node3D" parent="MainAct/DialogTriggers/TimebreakTrigger" unique_id=1163926066 node_paths=PackedStringArray("randomizedDialogTriggers")]
+script = ExtResource("72_5nukf")
+textKeys = Array[String](["lp_timebreak_input_sh", "lp_timebreak_desc_sh"])
+randomizedDialogTriggers = Array[float]([])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainAct/DialogTriggers/TimebreakTrigger" unique_id=711553220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0337181, 10, 3.3537)
+shape = SubResource("BoxShape3D_jbfdv")
+
 [node name="GolemHeightTrigger" parent="MainAct/DialogTriggers" unique_id=1977902512 instance=ExtResource("7_d57bs")]
 transform = Transform3D(0.999838, 0, 0.0179759, 0, 1, 0, -0.0179759, 0, 0.999838, -662.464, -60.1442, -338.306)
 OneShot = true
@@ -4130,6 +4145,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.339919, -1.04616, 0)
 
 [node name="Child10" parent="MainAct/FanHall/HallPearlRings" unique_id=669193364 instance=ExtResource("10_5tdln")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.889919, -0.646563, 0)
+
+[node name="RichPearl" parent="MainAct/FanHall/HallPearlRings" unique_id=672312001 instance=ExtResource("47_y80kv")]
 
 [node name="Fan3" parent="MainAct/FanHall" unique_id=358951679 instance=ExtResource("25_xh5hk")]
 transform = Transform3D(7.54979e-08, -6.55651e-07, 1, -3.57628e-07, 1, -6.55651e-07, -1, 2.08616e-07, -3.41735e-07, -43.7678, 1.945, 146.045)
