@@ -1,6 +1,6 @@
 [gd_resource type="Resource" format=3 uid="uid://ds67u0srtbexx"]
 
-[ext_resource type="Resource" uid="uid://cqwbx4ruhjsg2" path="res://resource/level data/sand oasis/Act2Jarless.tres" id="1_gb2ts"]
+[ext_resource type="Resource" uid="uid://daswhq4xeo514" path="res://resource/level data/sand oasis/Act3Rampage.tres" id="1_vjmo1"]
 [ext_resource type="Script" uid="uid://cin1v2ok4sygx" path="res://interface/menu/special book/script/SpecialBookPage.cs" id="3_qfc3k"]
 
 [resource]
@@ -8,5 +8,5 @@ script = ExtResource("3_qfc3k")
 "Page Type" = 2
 "Event Path" = "uid://brqjhltdtvd2v"
 "Unlock Type" = 1
-"Level Resource" = ExtResource("1_gb2ts")
+"Level Resource" = ExtResource("1_vjmo1")
 "Rank Requirement" = 3

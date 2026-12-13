@@ -1,6 +1,6 @@
 [gd_resource type="Resource" format=3 uid="uid://bxi4obegvc3i"]
 
-[ext_resource type="Resource" uid="uid://cy2sh1olcrbuc" path="res://resource/level data/night palace/Act3Deathless.tres" id="1_j3he5"]
+[ext_resource type="Resource" uid="uid://bydom45pew51r" path="res://resource/level data/night palace/Act2Rampage.tres" id="1_dulxo"]
 [ext_resource type="Script" uid="uid://cin1v2ok4sygx" path="res://interface/menu/special book/script/SpecialBookPage.cs" id="3_wh2kb"]
 
 [resource]
@@ -8,5 +8,5 @@ script = ExtResource("3_wh2kb")
 "Page Type" = 2
 "Event Path" = "uid://in25iq3vm6v8"
 "Unlock Type" = 1
-"Level Resource" = ExtResource("1_j3he5")
+"Level Resource" = ExtResource("1_dulxo")
 "Rank Requirement" = 3

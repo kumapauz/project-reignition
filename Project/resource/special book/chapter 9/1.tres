@@ -1,12 +1,12 @@
 [gd_resource type="Resource" format=3 uid="uid://b0gycglbfrq20"]
 
+[ext_resource type="Resource" uid="uid://boarx5o8g73my" path="res://resource/level data/pirate storm/Boss.tres" id="1_2ofhj"]
 [ext_resource type="Script" uid="uid://cin1v2ok4sygx" path="res://interface/menu/special book/script/SpecialBookPage.cs" id="1_qvqyi"]
-[ext_resource type="Resource" uid="uid://c1x1digh80vcc" path="res://resource/level data/pirate storm/Act2Rampage.tres" id="1_vfp6e"]
 
 [resource]
 script = ExtResource("1_qvqyi")
 "Page Type" = 2
 "Event Path" = "uid://ivxax0odni6n"
 "Unlock Type" = 1
-"Level Resource" = ExtResource("1_vfp6e")
+"Level Resource" = ExtResource("1_2ofhj")
 "Rank Requirement" = 3

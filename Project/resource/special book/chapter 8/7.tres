@@ -1,6 +1,6 @@
 [gd_resource type="Resource" format=3 uid="uid://6w51w0qfomwa"]
 
-[ext_resource type="Resource" uid="uid://bfhobpge3ljn2" path="res://resource/level data/dinosaur jungle/Act2Rampage.tres" id="1_hfc6c"]
+[ext_resource type="Resource" uid="uid://dciso22j1cai2" path="res://resource/level data/dinosaur jungle/Act1Main.tres" id="1_34yff"]
 [ext_resource type="Script" uid="uid://cin1v2ok4sygx" path="res://interface/menu/special book/script/SpecialBookPage.cs" id="3_urr5q"]
 
 [resource]
@@ -8,5 +8,5 @@ script = ExtResource("3_urr5q")
 "Page Type" = 2
 "Event Path" = "uid://dfdyoqaev4mnu"
 "Unlock Type" = 1
-"Level Resource" = ExtResource("1_hfc6c")
+"Level Resource" = ExtResource("1_34yff")
 "Rank Requirement" = 3
