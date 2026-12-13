@@ -144,6 +144,7 @@ public partial class NotificationManager : Control
 
 		if (NotificationList.Count == 0) // Finished showing all notifications
 		{
+			animator.Play("cancel-sfx");
 			TransitionManager.Instance.Connect(TransitionManager.SignalName.TransitionProcess, new Callable(this, MethodName.HideMenu), (uint)ConnectFlags.OneShot);
 
 
