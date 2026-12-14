@@ -998,10 +998,10 @@ visible = false
 
 [node name="LRSky" parent="Visuals" unique_id=1715637403 instance=ExtResource("2_dq0yd")]
 
-[node name="SkyRoot" parent="Visuals/LRSky" index="0" unique_id=2142915437]
+[node name="SkyRoot" parent="Visuals/LRSky" index="0" unique_id=1243774612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -466.856, 0)
 
-[node name="Skeleton3D" parent="Visuals/LRSky/SkyRoot" index="0" unique_id=1818465294]
+[node name="Skeleton3D" parent="Visuals/LRSky/SkyRoot" index="0" unique_id=1791166025]
 bones/2/position = Vector3(0, 0.0003682732, 2223.495)
 bones/3/position = Vector3(0, 0.00029838335, 1423.4946)
 bones/4/position = Vector3(0, 5.1447372e-05, 623.49414)
@@ -1012,57 +1012,57 @@ bones/8/position = Vector3(0, -0.00020387449, -2576.5063)
 bones/9/position = Vector3(0, -655.0199, -236.57007)
 bones/13/rotation = Quaternion(-5.1827752e-15, 0.98930204, -3.514707e-14, 0.14588214)
 
-[node name="stg060_tsky_obj_Mesh_0000" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="0" unique_id=467129540]
+[node name="stg060_tsky_obj_Mesh_0000" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="0" unique_id=471882036]
 visible = false
 
-[node name="stg060_tsky_obj_Mesh_0001" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="1" unique_id=1282325122]
+[node name="stg060_tsky_obj_Mesh_0001" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="1" unique_id=478737331]
 visible = false
 
-[node name="stg060_tsky_obj_Mesh_0002" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="2" unique_id=281837171]
+[node name="stg060_tsky_obj_Mesh_0002" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="2" unique_id=1801733002]
 visible = false
 
-[node name="stg060_tsky_obj_Mesh_0003" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="3" unique_id=265848348]
+[node name="stg060_tsky_obj_Mesh_0003" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="3" unique_id=1635121497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0004" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="4" unique_id=1756217921]
+[node name="stg060_tsky_obj_Mesh_0004" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="4" unique_id=490158940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0005" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="5" unique_id=162958031]
+[node name="stg060_tsky_obj_Mesh_0005" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="5" unique_id=1053608264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0006" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="6" unique_id=2069489853]
+[node name="stg060_tsky_obj_Mesh_0006" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="6" unique_id=1049981350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0007" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="7" unique_id=385368568]
+[node name="stg060_tsky_obj_Mesh_0007" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="7" unique_id=577598794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0008" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="8" unique_id=997054667]
+[node name="stg060_tsky_obj_Mesh_0008" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="8" unique_id=1089423339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0009" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="9" unique_id=1354724551]
+[node name="stg060_tsky_obj_Mesh_0009" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="9" unique_id=885248089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0010" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="10" unique_id=342381601]
+[node name="stg060_tsky_obj_Mesh_0010" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="10" unique_id=274510729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.4406, 0)
 surface_material_override/0 = SubResource("ShaderMaterial_flgq4")
 
-[node name="stg060_tsky_obj_Mesh_0011" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="11" unique_id=2138865697]
+[node name="stg060_tsky_obj_Mesh_0011" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="11" unique_id=25670878]
 visible = false
 
-[node name="stg060_tsky_obj_Mesh_0012" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="12" unique_id=1110889206]
+[node name="stg060_tsky_obj_Mesh_0012" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="12" unique_id=259377337]
 visible = false
 
-[node name="stg060_tsky_obj_Mesh_0013" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="13" unique_id=1940602498]
+[node name="stg060_tsky_obj_Mesh_0013" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="13" unique_id=1053841037]
 visible = false
 
-[node name="stg060_tsky_obj_Mesh_0014" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="14" unique_id=1814211642]
+[node name="stg060_tsky_obj_Mesh_0014" parent="Visuals/LRSky/SkyRoot/Skeleton3D" index="14" unique_id=1602244836]
 visible = false
 
 [node name="Sun" parent="Visuals/LRSky" index="2" unique_id=1152051495]
@@ -1072,20 +1072,20 @@ visible = false
 transform = Transform3D(0.13679044, 0, 0.6865044, 0, 0.7, 0, -0.6865044, 0, 0.13679044, 11.725, -450, -50)
 script = null
 
-[node name="SkyRoot" parent="Visuals/LRSky/Skybox" index="0" unique_id=1654148610]
+[node name="SkyRoot" parent="Visuals/LRSky/Skybox" index="0" unique_id=817868257]
 transform = Transform3D(1, 0, 1.49012e-08, 0, 1, 0, -1.49012e-08, 0, 1, 0, -179.753, 0)
 
-[node name="Skeleton3D" parent="Visuals/LRSky/Skybox/SkyRoot" index="0" unique_id=1362330681]
+[node name="Skeleton3D" parent="Visuals/LRSky/Skybox/SkyRoot" index="0" unique_id=839185966]
 bones/1/rotation = Quaternion(5.33851e-08, 0.707107, 0.707107, 5.33851e-08)
 
-[node name="BackgroundMesh" parent="Visuals/LRSky/Skybox/SkyRoot/Skeleton3D" index="0" unique_id=1912173322]
+[node name="BackgroundMesh" parent="Visuals/LRSky/Skybox/SkyRoot/Skeleton3D" index="0" unique_id=935411263]
 surface_material_override/0 = SubResource("ShaderMaterial_lnv7r")
 
-[node name="BloomMesh" parent="Visuals/LRSky/Skybox/SkyRoot/Skeleton3D" index="1" unique_id=93914323]
+[node name="BloomMesh" parent="Visuals/LRSky/Skybox/SkyRoot/Skeleton3D" index="1" unique_id=2015807533]
 visible = false
 surface_material_override/0 = SubResource("StandardMaterial3D_nwodq")
 
-[node name="MoonMesh" parent="Visuals/LRSky/Skybox/SkyRoot/Skeleton3D" index="5" unique_id=551842240]
+[node name="MoonMesh" parent="Visuals/LRSky/Skybox/SkyRoot/Skeleton3D" index="5" unique_id=34415628]
 surface_material_override/0 = SubResource("StandardMaterial3D_q7bfn")
 
 [node name="DepthRenderer" type="Node" parent="Visuals/LRSky" unique_id=529196260 node_paths=PackedStringArray("depthCamera", "depthViewport", "depthViewportContainer")]
@@ -1995,7 +1995,7 @@ script = ExtResource("33_3amqa")
 settings = ExtResource("21_mwnvi")
 
 [node name="ForwardPath" parent="Triggers/Camera/Tower5Triggers" unique_id=2111113139 instance=ExtResource("29_flomb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 17)
 "Enter Mode" = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/Camera/Tower5Triggers/ForwardPath" unique_id=161319184]

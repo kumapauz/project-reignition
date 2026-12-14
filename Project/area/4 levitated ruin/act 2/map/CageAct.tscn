@@ -921,7 +921,7 @@ size = Vector3(5, 5, 3)
 Data = ExtResource("2_e7blr")
 InitialCameraSettings = ExtResource("3_0ocbc")
 
-[node name="Skeleton3D" parent="Static/Visuals/LRSky/SkyRoot" parent_id_path=PackedInt32Array(1813644485, 1715637403, 2142915437) index="0" unique_id=1818465294]
+[node name="Skeleton3D" parent="Static/Visuals/LRSky/SkyRoot" parent_id_path=PackedInt32Array(1813644485, 1715637403, 1243774612) index="0" unique_id=1791166025]
 bones/2/position = Vector3(0, 0.00033497438, 2820.001)
 bones/3/position = Vector3(0, 0.00027457604, 2020.0005)
 bones/4/position = Vector3(0, 9.210742e-05, 1220.0002)
@@ -932,7 +932,7 @@ bones/8/position = Vector3(0, -0.00014948582, -1980.0006)
 bones/9/position = Vector3(0, -8.781382e-05, -2780.001)
 bones/13/rotation = Quaternion(-3.5527137e-14, 0, 0, 1)
 
-[node name="Skeleton3D" parent="Static/Visuals/LRSky/Skybox/SkyRoot" parent_id_path=PackedInt32Array(1813644485, 148671396, 1654148610) index="0" unique_id=1362330681]
+[node name="Skeleton3D" parent="Static/Visuals/LRSky/Skybox/SkyRoot" parent_id_path=PackedInt32Array(1813644485, 148671396, 817868257) index="0" unique_id=839185966]
 bones/1/position = Vector3(0, 0, 950.00024)
 bones/1/rotation = Quaternion(1.1520229e-07, 0.70710695, 0.7071066, 1.1520233e-07)
 
@@ -1719,7 +1719,7 @@ Movement/Angle = 180.0
 "Vertical Orientation" = false
 
 [node name="GreenMajin" parent="CageAct/Zipline1/MajinMover2" unique_id=264841273 instance=ExtResource("35_07dos")]
-transform = Transform3D(1.0000218, 0, -2.9057264e-07, 0, 1, 0, 2.9057264e-07, 0, 1.0000218, 0, 0, 9.999878)
+transform = Transform3D(1.0000223, 0, -2.9057264e-07, 0, 1, 0, 2.9057264e-07, 0, 1.0000223, 0, 0, 9.999878)
 "Spawn Settings/Spawn Travel Time" = 0.5
 "Spawn Settings/Spawn Delay" = 0.0
 "Spawn Settings/Spawn Offset" = Vector3(-20, 0, 0)
@@ -2645,7 +2645,7 @@ Movement/Angle = 0.0
 "Vertical Orientation" = false
 
 [node name="BlueMajin" parent="CageAct/Tower3/Exterior/MovingMajin1" unique_id=979756358 instance=ExtResource("57_j1b1d")]
-transform = Transform3D(1, 1.5948899e-08, 0, 0, 0.9999721, -9.573996e-07, 0, 4.954636e-07, 1, 6.1035156e-05, -7.6293945e-06, -20.634888)
+transform = Transform3D(1, 1.618173e-08, 0, 0, 0.99997187, -9.648502e-07, 0, 4.9732625e-07, 1, 6.1035156e-05, -7.6293945e-06, -20.634888)
 "Spawn Settings/Spawn Travel Time" = 0.5
 "Spawn Settings/Spawn Delay" = 0.0
 "Spawn Settings/Spawn Offset" = Vector3(20, 0, 0)
@@ -2669,7 +2669,7 @@ Movement/Angle = 0.0
 "Vertical Orientation" = false
 
 [node name="BlueMajin" parent="CageAct/Tower3/Exterior/MovingMajin2" unique_id=713692565 instance=ExtResource("57_j1b1d")]
-transform = Transform3D(1, -4.5984052e-08, -4.3958426e-07, -4.7963113e-08, 1.00001, -8.3073974e-07, 6.854534e-07, 2.3469329e-07, 1.00001, 0, -7.6293945e-06, -17.5)
+transform = Transform3D(1, -4.5984052e-08, -4.3958426e-07, -4.8428774e-08, 1.00001, -8.381903e-07, 6.854534e-07, 2.3469329e-07, 1.00001, 0, -7.6293945e-06, -17.5)
 "Spawn Settings/Spawn Travel Time" = 0.5
 "Spawn Settings/Spawn Delay" = 0.0
 "Spawn Settings/Spawn Offset" = Vector3(20, 0, 0)
@@ -4468,11 +4468,11 @@ pathMode = 1
 script = ExtResource("8_e634h")
 
 [node name="ItemBox" parent="CageAct/Tower5/Layer1Culler" unique_id=1644866581 instance=ExtResource("61_qq17c")]
-transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -15)
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -16.5)
 "Spawn Settings/Pickup Parent" = NodePath("RichRing")
 
 [node name="RichRing" parent="CageAct/Tower5/Layer1Culler/ItemBox" unique_id=1094004740 instance=ExtResource("64_44e8r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 9.5)
 
 [node name="Spring" parent="CageAct/Tower5/Layer1Culler" unique_id=462980601 instance=ExtResource("38_5snve")]
 transform = Transform3D(0.976296, 0.0560187, 0.209065, 0, 0.965926, -0.258819, -0.21644, 0.252684, 0.943029, -3, 1.5, 0)
@@ -4629,11 +4629,11 @@ Distance = 15.0
 script = ExtResource("8_e634h")
 
 [node name="ItemBox" parent="CageAct/Tower5/Layer2Culler" unique_id=1897371331 instance=ExtResource("61_qq17c")]
-transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -15)
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -16.5)
 "Spawn Settings/Pickup Parent" = NodePath("RichRing")
 
 [node name="RichRing" parent="CageAct/Tower5/Layer2Culler/ItemBox" unique_id=1918495923 instance=ExtResource("64_44e8r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 9.5)
 
 [node name="Spring" parent="CageAct/Tower5/Layer2Culler" unique_id=1350761169 instance=ExtResource("38_5snve")]
 transform = Transform3D(0.965926, 0.0669873, 0.25, 0, 0.965926, -0.258819, -0.258819, 0.25, 0.933013, 3, 2.2999992, 0)
