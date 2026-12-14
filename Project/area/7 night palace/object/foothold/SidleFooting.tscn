@@ -352,7 +352,7 @@ parentCollider = NodePath("Root/AnimatableBody3D")
 
 [node name="Visuals" parent="Root" unique_id=1205161169 instance=ExtResource("1_xky6q")]
 
-[node name="SidleFootingMesh" parent="Root/Visuals" index="0" unique_id=1783062133]
+[node name="SidleFootingMesh" parent="Root/Visuals" index="0" unique_id=1242942414]
 layers = 2
 
 [node name="PlatformTrigger" type="Area3D" parent="Root" unique_id=2048476568]
