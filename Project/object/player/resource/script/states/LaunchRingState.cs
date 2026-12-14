@@ -15,6 +15,7 @@ public partial class LaunchRingState : PlayerState
 
 	public override void EnterState()
 	{
+		Player.IsMovingBackward = false;
 		Player.MoveSpeed = Player.VerticalSpeed = 0;
 
 		Player.MovementAngle = ExtensionMethods.CalculateForwardAngle(Launcher.GetLaunchDirection());

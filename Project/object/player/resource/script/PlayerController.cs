@@ -1323,6 +1323,7 @@ public partial class PlayerController : CharacterBody3D
 	private float externalSmoothing;
 	public void StartExternal(Node controller, Node3D followObject = null, float smoothing = 0f)
 	{
+		IsMovingBackward = false;
 		ExternalController = controller;
 
 		ExternalParent = followObject;
