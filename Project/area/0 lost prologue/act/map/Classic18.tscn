@@ -40,7 +40,7 @@ OneShot = true
 
 [node name="Dialog" type="Node3D" parent="Classic18/VoiceLines/StepTutorial" unique_id=798391750 node_paths=PackedStringArray("randomizedDialogTriggers")]
 script = ExtResource("6_0isdr")
-displayLength = Array[float]([2.0])
+displayLength = Array[float]([5.0])
 textKeys = Array[String](["lp_quickstep_sh"])
 randomizedDialogTriggers = []
 

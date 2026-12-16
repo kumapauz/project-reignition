@@ -69,7 +69,7 @@ OneShot = true
 
 [node name="Dialog" type="Node3D" parent="Classic01/Voicelines/ChainTutorial" unique_id=1408634758 node_paths=PackedStringArray("randomizedDialogTriggers")]
 script = ExtResource("10_610e2")
-displayLength = Array[float]([2.0, 2.0])
+displayLength = Array[float]([3.0, 5.0])
 textKeys = Array[String](["lp_ring_chain_sh", "lp_ring_chain2_sh"])
 randomizedDialogTriggers = []
 
@@ -104,12 +104,15 @@ shape = SubResource("BoxShape3D_e5om0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 150)
 
 [node name="WonderBlock1" parent="Classic01/BlockGroup1" unique_id=913589038 instance=ExtResource("6_voo6r")]
+skipDisabledAnimationTracks = []
 
 [node name="WonderBlockL" parent="Classic01/BlockGroup1" unique_id=2105859608 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -20)
+skipDisabledAnimationTracks = []
 
 [node name="WonderBlockR" parent="Classic01/BlockGroup1" unique_id=735197792 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -20)
+skipDisabledAnimationTracks = []
 
 [node name="Rings1" type="Node3D" parent="Classic01" unique_id=501960288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 114)
@@ -159,12 +162,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 
 [node name="WonderBlock2" parent="Classic01" unique_id=521986 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 89)
+skipDisabledAnimationTracks = []
 
 [node name="WonderBlockL2" parent="Classic01" unique_id=1597747070 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 59)
+skipDisabledAnimationTracks = []
 
 [node name="WonderBlockR2" parent="Classic01" unique_id=888710457 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 59)
+skipDisabledAnimationTracks = []
 
 [node name="Rings3" type="Node3D" parent="Classic01" unique_id=729482154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 61)
@@ -191,6 +197,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 
 [node name="WonderBlock3" parent="Classic01" unique_id=1142945262 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30.589996)
+skipDisabledAnimationTracks = []
 
 [node name="Rings4" type="Node3D" parent="Classic01" unique_id=212180811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.6, 34)
@@ -259,12 +266,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0, -22.5)
 
 [node name="WonderBlockR3" parent="Classic01" unique_id=577787185 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 5)
+skipDisabledAnimationTracks = []
 
 [node name="WonderBlockL3" parent="Classic01" unique_id=1506308551 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -5)
+skipDisabledAnimationTracks = []
 
 [node name="WonderBlockR4" parent="Classic01" unique_id=1200927958 instance=ExtResource("6_voo6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -12)
+skipDisabledAnimationTracks = []
 
 [node name="Rings6" type="Node3D" parent="Classic01" unique_id=1797636044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -36)
@@ -325,9 +335,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0, -42)
 
 [node name="WonderBlock4" parent="Classic01" unique_id=767210825 instance=ExtResource("6_voo6r")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 1, 0, -50)
+skipDisabledAnimationTracks = []
 
 [node name="WonderBlock5" parent="Classic01" unique_id=176567983 instance=ExtResource("6_voo6r")]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, -1, 0, -69)
+skipDisabledAnimationTracks = []
 
 [node name="Rings7" type="Node3D" parent="Classic01" unique_id=1915850144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -100)

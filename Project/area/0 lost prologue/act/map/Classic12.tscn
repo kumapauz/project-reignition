@@ -51,7 +51,7 @@ OneShot = true
 
 [node name="Dialog" type="Node3D" parent="Classic12/VoiceLines/PerfectHomingAttackTutorial" unique_id=511372833 node_paths=PackedStringArray("randomizedDialogTriggers")]
 script = ExtResource("5_7188v")
-displayLength = Array[float]([2.5, 2.5, 2.5])
+displayLength = Array[float]([5.0, 5.0, 5.0])
 textKeys = Array[String](["lp_perfect_homing_attack_sh", "lp_perfect_homing_attack2_sh", "lp_perfect_homing_attack3_sh"])
 randomizedDialogTriggers = []
 

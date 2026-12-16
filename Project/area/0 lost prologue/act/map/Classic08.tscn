@@ -40,7 +40,7 @@ OneShot = true
 
 [node name="Dialog" type="Node3D" parent="Classic08/Voicelines/GrindTutorial" unique_id=940701450 node_paths=PackedStringArray("randomizedDialogTriggers")]
 script = ExtResource("5_crgco")
-displayLength = Array[float]([0.0, 1.5, 1.5])
+displayLength = Array[float]([0.0, 3.0, 5.0])
 textKeys = Array[String](["lp_grind_sh", "lp_adv_grind_sh", "lp_adv_grind2_sh"])
 randomizedDialogTriggers = []
 
@@ -55,7 +55,7 @@ OneShot = true
 
 [node name="Dialog" type="Node3D" parent="Classic08/Voicelines/GrindStepTutorial" unique_id=277486950 node_paths=PackedStringArray("randomizedDialogTriggers")]
 script = ExtResource("5_crgco")
-displayLength = Array[float]([1.5, 1.5])
+displayLength = Array[float]([3.0, 5.0])
 textKeys = Array[String](["lp_adv_grindstep_sh", "lp_adv_grindstep3_sh"])
 randomizedDialogTriggers = []
 

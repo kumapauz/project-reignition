@@ -49,7 +49,7 @@ OneShot = true
 
 [node name="Dialog" type="Node3D" parent="Classic04/Voicelines/ChainTutorial" unique_id=369214290 node_paths=PackedStringArray("randomizedDialogTriggers")]
 script = ExtResource("4_ty38o")
-displayLength = Array[float]([2.0, 2.0])
+displayLength = Array[float]([3.0, 5.0])
 textKeys = Array[String](["lp_enemychain_sh", "lp_enemychain2_sh"])
 randomizedDialogTriggers = []
 

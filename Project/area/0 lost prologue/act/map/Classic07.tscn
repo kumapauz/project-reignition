@@ -32,7 +32,7 @@ OneShot = true
 
 [node name="Dialog" type="Node3D" parent="Classic07/Voicelines/MoveTutorial" unique_id=1413276539 node_paths=PackedStringArray("randomizedDialogTriggers")]
 script = ExtResource("4_anrf6")
-displayLength = Array[float]([0.0, 2.0])
+displayLength = Array[float]([0.0, 5.0])
 textKeys = Array[String](["lp_adv_accel_jump_sh", "lp_adv_accel_jump2_sh"])
 randomizedDialogTriggers = []
 
