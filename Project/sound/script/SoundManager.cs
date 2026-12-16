@@ -301,7 +301,7 @@ public partial class SoundManager : Control
 
 		buttonPrompts[buttonPromptIndex].SetInputKey(inputKey);
 		text = text.Replace(regexMatch.Captures[0].Value, ButtonSpaceReplacement); // 5 Spaces
-		buttonPromptCharacterIndexes[buttonPromptIndex] = regexMatch.Captures[0].Index + 2;
+		buttonPromptCharacterIndexes[buttonPromptIndex] = regexMatch.Captures[0].Index + 4;
 		buttonPromptIndex++;
 		return FormatText(text);
 	}

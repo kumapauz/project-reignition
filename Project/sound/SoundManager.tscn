@@ -309,7 +309,7 @@ offset_right = 48.0
 offset_bottom = 48.0
 scale = Vector2(1.2, 1.2)
 theme_override_constants/separation = 8
-alignment = 2
+alignment = 1
 script = ExtResource("3_4chnm")
 controllerResources = Array[Resource]([ExtResource("4_l1brp"), ExtResource("5_3x072"), ExtResource("6_5jw4q"), ExtResource("7_vqkwt"), ExtResource("8_rahdm")])
 controllerResourcesStyle2 = Array[Object]([ExtResource("9_iqw7e"), ExtResource("10_qeunv"), ExtResource("11_ix4en"), ExtResource("12_sbur4"), ExtResource("13_b7fgn")])
@@ -320,6 +320,8 @@ keyboardLabelSettings = Array[LabelSettings]([ExtResource("14_ql1v7"), ExtResour
 
 [node name="Sprite" type="TextureRect" parent="SubtitleLetterbox/ButtonPrompt1" unique_id=571652010]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, 0)
 texture = ExtResource("16_f15ej")
 expand_mode = 3
 
@@ -360,6 +362,8 @@ keyboardLabelSettings = Array[LabelSettings]([ExtResource("14_ql1v7"), ExtResour
 
 [node name="Sprite" type="TextureRect" parent="SubtitleLetterbox/ButtonPrompt2" unique_id=2082255761]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, 0)
 texture = ExtResource("16_f15ej")
 expand_mode = 3
 
