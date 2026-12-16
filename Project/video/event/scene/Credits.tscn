@@ -115,7 +115,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 290),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, -54350.0]
+"values": [0.0, -54900.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -439,8 +439,13 @@ Tio Illuminati
 Alvin Goldhart[/b]
 
 Polish
-[b]Eveefun
-Bartek (Initial Draft)[/b]
+[b]
+PaperCats
+ZoomToMalware
+MichMajster (Proofreading)
+Klarion (Logo)
+Eveefun (Intial Draft)
+Bartek (Intial Draft)[/b]
 
 Chinese
 [b]Vexion[/b]
