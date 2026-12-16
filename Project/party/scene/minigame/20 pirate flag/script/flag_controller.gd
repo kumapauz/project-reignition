@@ -66,9 +66,12 @@ func _process(delta: float) -> void:
 ##Creates a flag sequence
 func create_sequence(amt: int) -> void:
 	sequence.clear()
+	cpu_memory_clear()
+
 	print("Generated Sequence: ")
 	for i in range(amt):
 		sequence.append(rng.randi_range(0,3)) #Generates a random direction
+		cpu_memory_append(sequence[i])
 
 		if i != 0:
 			while sequence[i] == sequence[i - 1]: #Make sure the current direction isn't the same as the previous one
@@ -81,10 +84,7 @@ func play_sequence() -> void:
 	print("Playing Sequence")
 	camera_anim.play("ZoomIn")
 
-	player1.playerState = FlagPlayerController.STATE.DEMO
-	player2.playerState = FlagPlayerController.STATE.DEMO
-	player3.playerState = FlagPlayerController.STATE.DEMO
-	player4.playerState = FlagPlayerController.STATE.DEMO
+	set_player_state(FlagPlayerController.STATE.DEMO)
 
 	await get_tree().create_timer(0.5).timeout
 	
@@ -95,8 +95,6 @@ func play_sequence() -> void:
 	await get_tree().create_timer(0.5).timeout
 	camera_anim.play("ZoomOut")
 	await get_tree().create_timer(0.5).timeout
-	
-	set_players_to_idle()
 
 	for i in range(0, sequence.size()):
 		listen_sequence(sequence[i])
@@ -108,6 +106,7 @@ func play_sequence() -> void:
 
 func listen_sequence(dir: DIRECTION) -> void:
 	sfx_whistle.play_in_group()
+	set_player_state(FlagPlayerController.STATE.IDLE)
 	await get_tree().create_timer(2).timeout
 	check_player_input(dir)
 	await get_tree().create_timer(3).timeout
@@ -115,10 +114,8 @@ func listen_sequence(dir: DIRECTION) -> void:
 
 func check_player_input(dir: DIRECTION):
 	if p1Current == dir:
-		print("SUCCESS")
 		player1.sequence_success()
 	else:
-		print("FAIL")
 		player1.sequence_fail()
 		
 	if p2Current == dir:
@@ -176,15 +173,27 @@ func is_player_flag_correct(dir: DIRECTION, player_index: int) -> bool:
 				return true
 	return false
 
-func set_players_to_idle():
+func set_player_state(state: FlagPlayerController.STATE):
 	if player1.playerState != FlagPlayerController.STATE.DEAD:
-		player1.playerState = FlagPlayerController.STATE.IDLE
+		player1.playerState = state
 	
 	if player2.playerState != FlagPlayerController.STATE.DEAD:
-		player2.playerState = FlagPlayerController.STATE.IDLE
+		player2.playerState = state
 	
 	if player3.playerState != FlagPlayerController.STATE.DEAD:
-		player3.playerState = FlagPlayerController.STATE.IDLE
+		player3.playerState = state
 	
 	if player4.playerState != FlagPlayerController.STATE.DEAD:
-		player4.playerState = FlagPlayerController.STATE.IDLE
+		player4.playerState = state
+
+func cpu_memory_append(dir: DIRECTION):
+	player1.cpu_memory.append(dir)
+	player2.cpu_memory.append(dir)
+	player3.cpu_memory.append(dir)
+	player4.cpu_memory.append(dir)
+
+func cpu_memory_clear():
+	player1.cpu_memory.clear()
+	player2.cpu_memory.clear()
+	player3.cpu_memory.clear()
+	player4.cpu_memory.clear()

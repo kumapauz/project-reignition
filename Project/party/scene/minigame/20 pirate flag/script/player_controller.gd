@@ -6,6 +6,8 @@ class_name FlagPlayerController extends PartyGameCharacterSpawner
 @export var score_label: Control
 @export var camera: Camera3D
 
+var rng: RandomNumberGenerator
+
 enum STATE {
 	DEMO,
 	IDLE,
@@ -35,6 +37,11 @@ func on_spawn_finished() -> void:
 	animation_tree.anim_player = character_animator.animator.get_path()
 	flagBlend = Vector2.ZERO
 	set_physics_process(true)
+	rng = RandomNumberGenerator.new()
+
+	cpu_memory.clear()
+	cpu_current_state = CPU_STATE.IDLE
+	set_cpu_memory_amt()
 	
 func process_animation() -> void:
 	if playerState != STATE.DEAD:
@@ -67,6 +74,8 @@ func flag_left() -> void:
 	tween.tween_property(self, "flagBlend", Vector2.LEFT,FLAGWAVETIME)
 	playerState = STATE.WAVING
 	flag_controller.set_player_flag(FlagController.DIRECTION.LEFT, player_index)
+
+
 
 func flag_right() -> void:
 	print("flag right")
@@ -108,3 +117,45 @@ func sequence_fail() -> void:
 	print("PLAYER FAIL")
 	text_animator.play("fail")
 	flag_fall()
+
+
+################
+### CPU CODE ###
+################
+
+enum CPU_STATE{
+	IDLE, ##The CPU is doing nothing
+	LISTEN, ##The CPU is about to perform the flag wave
+	WAVING ##The CPU is currently waving the flag
+}
+
+var cpu_current_state: CPU_STATE
+##An array that holds the cpu's current memorized flag directions
+var cpu_memory: Array[FlagController.DIRECTION]
+##How much can the CPU memorize? Amount changes per difficulty
+var cpu_memory_amt: int
+##The current spot in the CPU's memory
+var cpu_memory_place: int
+
+##A chance (out of 10) that the CPU correctly guesses the next direction, after exhausting their memory limit
+const CPU_MEMORY_CHANCE_EASY: int = 3
+const CPU_MEMORY_CHANCE_NORMAL: int = 4
+const CPU_MEMORY_CHANCE_HARD: int = 5
+const CPU_MEMORY_CHANCE_EXTREME: int = 6
+
+func set_cpu_memory_amt():
+	match get_cpu_difficulty():
+		PlayerData.CPU_DIFFICULTY_ENUM.EASY:
+			cpu_memory_amt = 3
+		PlayerData.CPU_DIFFICULTY_ENUM.NORMAL:
+			cpu_memory_amt = 5
+		PlayerData.CPU_DIFFICULTY_ENUM.HARD:
+			cpu_memory_amt = 6
+		PlayerData.CPU_DIFFICULTY_ENUM.EXTREME:
+			cpu_memory_amt = 8
+
+##Gets a random direction, used when the CPU can't remember the next direction
+#func get_random_dir():
+
+
+
